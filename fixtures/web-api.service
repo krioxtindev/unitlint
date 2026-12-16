@@ -1,0 +1,20 @@
+# web-api.service — a unit file with a handful of classic mistakes
+[Unit]
+Description=Web API
+Documentation=https://example.invalid/web-api
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+After=network.target
+ExecStart=./bin/web-api --listen 0.0.0.0:8080
+ExecStart=/usr/bin/web-api --listen 0.0.0.0:8080
+ExecStartPost=/usr/bin/curl -fsS http://127.0.0.1:8080/health | logger -t web-api
+ExecStop=/usr/bin/pkill web-api || true
+Restart=on-failure
+RestartSec=2
+WantedBy=multi-user.target
+
+[Install]
+WantedBy=multi-user.target
